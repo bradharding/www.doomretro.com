@@ -294,6 +294,9 @@
         font: bold 98% 'Roboto Mono', Consolas, 'Courier New';
         padding-left: -1px;
         word-spacing: -5px;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
       }
 
       .caption code {
@@ -989,6 +992,15 @@
         });
 
       $(".post-title:first").append(" has been released!");
+
+      document.querySelectorAll(".post-body code").forEach(function (block) {
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        var node;
+
+        while ((node = walker.nextNode())) {
+          node.nodeValue = node.nodeValue.replace(/_(?!\u200B)/g, "_\u200B");
+        }
+      });
       //]]>
     </script>
   </body>
